@@ -1,0 +1,40 @@
+function addTodo() {
+        const input = document.getElementById('todoInput');
+        if(input.value.trim() === '') return;
+        addTodoItem(input.value);
+        storedTodos.push(input.value);
+        localStorage.setItem('todos', JSON.stringify(storedTodos));
+        input.value = '';
+    }
+
+    function addTodoItem(task) {
+        const li = document.createElement('li');
+        li.innerText = task;
+        li.onclick = () => {
+            li.remove();
+            const index = storedTodos.indexOf(task);
+            if(index > -1){
+                storedTodos.splice(index,1);
+                localStorage.setItem('todos', JSON.stringify(storedTodos));
+            }
+        }
+        todoItems.appendChild(li);
+    }
+
+    // Motivational Quotes
+    const quotes = [
+        "Believe in yourself!",
+        "You are stronger than you think.",
+        "Success is a journey, not a destination.",
+        "Do something today that your future self will thank you for.",
+        "Every day is a new opportunity.",
+        "Stay positive, work hard, make it happen."
+    ];
+    function newQuote() {
+        const random = quotes[Math.floor(Math.random() * quotes.length)];
+        document.getElementById('quote').innerText = random;
+    }
+</script>
+
+</body>
+</html>
